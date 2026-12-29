@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#070d18">
+<title>Equipe Renda Extra · central ao vivo</title>
+<style>
+@font-face{font-family:P;src:url(public-sans-latin.woff2);font-weight:100 900}
+:root{color-scheme:dark;--fundo:#070d18;--sup:#0d1626;--sup2:#13203a;--linha:#20304d;--txt:#e9f0fb;--fraco:#93a6c4;--ouro:#ffc83d;--ok:#46d39a;--bloq:#ff7d72;
+--gerente:#ffc83d;--tecnologia:#3dd6e8;--trafego:#6ea8ff;--produto:#c79bff;--conteudo:#ff9f6b;--vendas:#46d39a}
+*{box-sizing:border-box}html{scrollbar-color:var(--linha) var(--fundo)}
+body{margin:0;background:var(--fundo);color:var(--txt);font:15px/1.5 P,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(#16233c66 1px,#0000 1px),linear-gradient(90deg,#16233c66 1px,#0000 1px);background-size:44px 44px;mask-image:radial-gradient(90% 65% at 50% 0,#000,#0000)}
+main{max-width:1440px;margin:auto;padding:0 28px 48px}h1,h2,p{margin:0}h2{font-size:18px;letter-spacing:-.01em}.fraco{color:var(--fraco);font-size:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;padding:22px 0}
+h1{font-size:22px;letter-spacing:-.02em;font-weight:800}
+.relogio{display:flex;align-items:center;gap:20px}#vivo{display:flex;align-items:center;gap:10px;font-weight:600}
+#vivo i{width:10px;height:10px;border-radius:50%;background:var(--fraco)}#vivo.on i{background:var(--ok);animation:pulsa 1.6s infinite}
+#hora{font-size:22px;font-weight:700}
+.ciclo{height:2px;background:var(--linha)}.ciclo i{display:block;height:100%;background:var(--ouro);transform-origin:0 0;transform:scaleX(0);transition:transform 1s linear}
+.malha{position:relative;padding:34px 0 30px}.malha svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fio{fill:none;stroke:var(--linha);stroke-width:1.5}.luz{fill:none;stroke:var(--c);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:46 400;opacity:0}
+.luz.on{opacity:1;animation:corre 1.9s linear infinite}.luz.on+.luz{animation-delay:-.95s}
+.no{position:relative;background:var(--sup);border:1px solid var(--linha);border-radius:10px;padding:16px;min-width:0;transition:border-color .4s,background .4s}
+.no.on{border-color:var(--c);background:var(--sup2)}
+.no header{padding:0;gap:10px;flex-wrap:nowrap;justify-content:flex-start}.no svg{position:static;width:22px;height:22px;flex:none;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.no b{font-size:17px}.no em{margin-left:auto;font-style:normal;font-size:13px;color:var(--fraco)}.no.on em{color:var(--c);font-weight:700}
+.no p{margin-top:10px;font-size:14px;line-height:1.45;color:var(--fraco);min-height:4.35em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.no.on p{color:var(--txt)}
+.barra{height:4px;border-radius:2px;background:var(--linha);margin-top:12px;overflow:hidden}.barra i{display:block;height:100%;background:var(--c);transform-origin:0 0;transform:scaleX(0);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.no small{display:block;margin-top:6px;font-size:13px;color:var(--fraco)}
+#n-gerente{width:min(460px,100%);margin:0 auto 74px}#n-gerente p{min-height:0}
+.time{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.numeros{display:grid;grid-template-columns:1.5fr repeat(4,1fr);border-block:1px solid var(--linha);margin-bottom:44px}
+.numeros>div{padding:20px 22px;border-left:1px solid var(--linha);min-width:0}.numeros>div:first-child{border:0;padding-left:0}
+.numeros strong{display:block;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.025em}.numeros div:first-child strong{font-size:42px;color:var(--ouro)}
+section{margin-top:44px}.cab{display:flex;align-items:baseline;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;margin-bottom:14px}
+.janela{overflow-x:auto;border:1px solid var(--linha);border-radius:10px;background:var(--sup)}
+.tempo{min-width:880px;position:relative}.eixo,.pista{display:grid;grid-template-columns:130px 1fr 310px}
+.eixo{color:var(--fraco);font-size:13px;height:36px;align-items:center}.eixo>div,.pista>.faixa{position:relative;height:100%}.eixo span{position:absolute;transform:translateX(-50%);top:8px;white-space:nowrap}
+.pista{border-top:1px solid var(--linha);min-height:68px}.pista>b{padding:16px;color:var(--c);position:sticky;left:0;background:var(--sup);z-index:2}
+.faixa{min-height:68px;overflow:hidden;background-image:linear-gradient(90deg,var(--linha) 1px,#0000 1px);background-size:calc(100%/6) 100%}
+.exe{position:absolute;height:18px;min-width:9px;padding:0;border:0;border-radius:4px;background:var(--c);opacity:.72;cursor:pointer;transition:opacity .2s}.exe:hover,.exe:focus-visible,.exe.sel{opacity:1;outline:2px solid #fff;outline-offset:1px}
+.exe.fazendo{opacity:1;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 45%,#fff),var(--c));background-size:200% 100%;animation:brilha 1.8s linear infinite}
+.exe.bloqueado{background:var(--bloq)}.fila{border-left:1px solid var(--linha);padding:12px 16px;font-size:14px;line-height:1.4}.fila span{color:var(--fraco)}
+#detalhe{min-height:48px;padding:12px 16px;border-top:1px solid var(--linha);font-size:14px;color:var(--fraco)}#detalhe b{color:var(--txt)}
+.baixo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:44px;align-items:start}
+#feed{list-style:none;margin:0;padding:0;max-height:560px;overflow:auto}#feed li{display:grid;grid-template-columns:50px 92px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--linha);overflow-wrap:anywhere}
+#feed time{color:var(--fraco)}#feed b{color:var(--c)}#feed li.novo{animation:entra .6s cubic-bezier(.16,1,.3,1)}
+#pedidos{list-style:none;margin:0;padding:0}#pedidos li{padding:14px 16px;margin-bottom:10px;background:var(--sup2);border:1px solid #ffc83d66;border-radius:8px;overflow-wrap:anywhere}#pedidos li.nada{border-color:var(--linha);color:var(--fraco)}
+.cen{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;padding:9px 0}.cen .barra{margin:0;height:8px;--c:var(--ouro)}
+#ticker{font-size:28px;font-weight:800;letter-spacing:-.02em}summary{cursor:pointer;padding:10px 0;color:var(--fraco);font-size:14px}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 #46d39a88}100%{box-shadow:0 0 0 11px #46d39a00}}@keyframes corre{from{stroke-dashoffset:446}to{stroke-dashoffset:0}}@keyframes brilha{to{background-position:-200% 0}}@keyframes entra{from{opacity:0;transform:translateY(-10px)}}
+@media(max-width:1080px){.time{grid-template-columns:repeat(2,minmax(0,1fr))}.time>:last-child{grid-column:1/-1}#n-gerente{margin-bottom:24px}.malha>svg{display:none}.no p{min-height:0}.numeros{grid-template-columns:repeat(2,1fr)}.numeros>div:first-child{grid-column:1/-1;border-bottom:1px solid var(--linha)}.numeros>div:nth-child(even){border-left:0;padding-left:0}.numeros>div:nth-child(n+4){border-top:1px solid var(--linha)}.baixo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){main{padding:0 16px 36px}header{padding:16px 0}.relogio{width:100%;justify-content:space-between}.time{grid-template-columns:minmax(0,1fr);gap:10px}.malha{padding:20px 0}#n-gerente{margin-bottom:10px}
+.tempo{min-width:0}.eixo,.pista{grid-template-columns:minmax(0,1fr)}.eixo{margin:0 14px}.eixo span:nth-child(even){display:none}.pista>b{padding:12px 14px 6px;position:static}.faixa{min-height:52px;margin:0 14px}.fila{border-left:0;padding:8px 14px 14px}
+#feed li{grid-template-columns:50px minmax(0,1fr)}#feed li span{grid-column:1/-1}#feed{max-height:460px}.numeros strong{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<header><div><h1>Equipe Renda Extra</h1><p class="fraco" id="resumo">Carregando os registros</p></div><div class="relogio"><p id="vivo"><i></i><span>Conectando</span></p><time id="hora"></time></div></header>
+<div class="ciclo" aria-hidden="true"><i id="ciclo"></i></div>
+<div class="malha" id="malha"><svg aria-hidden="true"></svg></div>
+<div class="numeros">
+<div><p class="fraco">Recebido de verdade</p><strong id="real">R$ 0,00</strong><p class="fraco" id="realfonte"></p></div>
+<div><p class="fraco">Vendas</p><strong id="k-vendas">–</strong></div><div><p class="fraco">Cliques no Google, 28 dias</p><strong id="k-visitas">–</strong></div>
+<div><p class="fraco">Calculadoras no ar</p><strong id="k-paginas">–</strong></div><div><p class="fraco">Tarefas concluídas</p><strong id="k-tarefas">–</strong></div></div>
+<section><div class="cab"><h2>Roadmap de execuções</h2><p class="fraco">As últimas horas (até 6) e o que vem a seguir.</p></div><div class="janela"><div class="tempo" id="road"></div><p id="detalhe" aria-live="polite"></p></div></section>
+<section class="baixo"><div><div class="cab"><h2>Execuções em tempo real</h2></div><ul id="feed" tabindex="0" aria-label="Execuções em tempo real"></ul></div>
+<div><div class="cab"><h2>Preciso de você</h2></div><ul id="pedidos"></ul>
+<div class="cab" style="margin-top:34px"><h2>Estimativa de ganhos</h2></div><p class="fraco">Acumulado desde o início. É projeção, não dinheiro recebido.</p><p id="ticker">R$ 0,000000</p>
+<p class="fraco" style="margin-top:14px">Por mês, quando o site amadurecer</p><div id="cenarios"></div><details><summary>Como a estimativa é feita</summary><p class="fraco" id="premissas"></p></details></div></section>
+</main><script>
+const NOMES={gerente:'Gerente',tecnologia:'Tecnologia',trafego:'Tráfego',produto:'Produto',conteudo:'Conteúdo',vendas:'Vendas'};
+const ICO={gerente:'M12 3v5M5 21v-5h14v5M12 8v8M9 3h6v5H9z',tecnologia:'M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14',trafego:'M4 18l5-6 4 3 7-9M15 6h5v5',produto:'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',conteudo:'M4 20l1-5L16 4l4 4L9 19zM13 7l4 4',vendas:'M3 5h3l2 10h10l2-7H7M9 20h.01M17 20h.01'};
+const ST={fila:'Na fila',fazendo:'Em execução',feito:'Concluída',bloqueado:'Bloqueada'};
+// Premissas da estimativa: visitas/mês por página madura e % de visitantes que compram. Ajustar com dados reais.
+const CEN=[['Pessimista',5,.001],['Provável',40,.003],['Otimista',200,.006]],LIQ=19.9*(1-.0899)-2.49,MES=30*864e5,HORA=36e5;
+const $=(id)=>document.getElementById(id),brl=(v,d=2)=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
+const hm=(t)=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),quando=(t)=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+hm(t);
+const cor=(n,a)=>{n.style.setProperty('--c',`var(--${a})`);return n};
+let E=null,assinatura='',ultimoFeed=0,mensal=0,sel=null;
+
+const time=el('div','time');
+for(const a in NOMES){const n=cor(el('article','no'),a);n.id='n-'+a;
+ n.innerHTML=`<header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[a]}"/></svg><b>${NOMES[a]}</b><em>livre</em></header><p></p><div class="barra"><i></i></div><small></small>`;
+ (a==='gerente'?$('malha'):time).append(n)}
+$('malha').append(time);
+function fios(){const m=$('malha').getBoundingClientRect(),g=$('n-gerente').getBoundingClientRect(),x0=g.left+g.width/2-m.left,y0=g.bottom-m.top,s=$('malha').querySelector(':scope>svg');
+ s.setAttribute('viewBox',`0 0 ${m.width} ${m.height}`);
+ s.innerHTML=Object.keys(NOMES).slice(1).map(a=>{const r=$('n-'+a).getBoundingClientRect(),x=r.left+r.width/2-m.left,y=r.top-m.top,d=`M${x0} ${y0}C${x0} ${(y0+y)/2+14} ${x} ${(y0+y)/2-14} ${x} ${y}`;
+  return `<g style="--c:var(--${a})"><path class="fio" d="${d}"/><path class="luz l-${a}" d="${d}"/><path class="luz l-${a}" d="${d}"/></g>`}).join('');pulsar()}
+new ResizeObserver(fios).observe($('malha'));document.fonts?.ready.then(fios);
+
+window.receber=(e)=>{E=e;const s=JSON.stringify(e.eventos.at(-1)||'');if(s!==assinatura){assinatura=s;desenhar();pulsar()}};
+const rodando=()=>E?.ciclo?.acao==='inicio'&&Date.now()-(E.eventos.at(-1)?.t||0)<45*6e4;
+const ativo=(a)=>Object.values(E.tarefas).some(t=>t.agente===a&&t.status==='fazendo')&&Date.now()-(E.eventos.at(-1)?.t||0)<45*6e4;
+const texto=(v)=>v.tipo==='tarefa'?`${ST[v.status]}: ${E.tarefas[v.id].titulo}`:v.tipo==='ciclo'?(v.acao==='inicio'?'Ciclo iniciado. ':'Ciclo encerrado. ')+v.msg:v.tipo==='pedido'?`Pedido ${v.status}: ${E.pedidos[v.id].msg}`:v.tipo==='ganho'?`Venda real: ${brl(v.valor)} (${v.msg})`:v.tipo==='metrica'?`${v.nome}: ${v.valor} (${v.msg})`:v.msg;
+
+function desenhar(){
+ const ts=Object.values(E.tarefas),feitas=ts.filter(t=>t.status==='feito').length,m=E.metricas;
+ $('resumo').textContent=`${E.ciclos} ${E.ciclos===1?'ciclo':'ciclos'} de trabalho desde ${quando(E.inicio)}`;
+ $('real').textContent=brl(E.ganhos.reduce((s,g)=>s+g.valor,0));
+ $('realfonte').textContent=m.vendas?`Kiwify, conferido em ${quando(m.vendas.t)}`:'Ainda não conferido na Kiwify';
+ $('k-vendas').textContent=m.vendas?.valor??'–';$('k-visitas').textContent=m.visitas_mes?.valor??'–';$('k-paginas').textContent=m.paginas?.valor??'–';$('k-tarefas').textContent=`${feitas} de ${ts.length}`;
+ for(const a in NOMES){const n=$('n-'+a),meus=ts.filter(t=>t.agente===a),f=meus.filter(t=>t.status==='feito').length,agora=meus.find(t=>t.status==='fazendo'),passo=E.eventos.findLast(v=>v.agente===a&&v.tipo==='passo');
+  const g=a==='gerente',tot=g?ts.length:meus.length,fe=g?feitas:f;
+  n.querySelector('p').textContent=agora?.titulo||passo?.msg||(g?E.ciclo?.msg:'')||'Ainda sem execução registrada';
+  n.querySelector('.barra i').style.transform=`scaleX(${tot?fe/tot:0})`;n.querySelector('small').textContent=`${fe} de ${tot} ${g?'tarefas da equipe':'concluídas'}`}
+ roadmap(ts);
+ $('feed').replaceChildren(...[...E.eventos].reverse().map(v=>{const a=v.agente||E.tarefas[v.id]?.agente||'gerente',li=cor(el('li',v.t>ultimoFeed&&ultimoFeed?'novo':''),a),h=el('time','',hm(v.t));h.title=quando(v.t);li.append(h,el('b','',NOMES[a]),el('span','',texto(v)));return li}));
+ ultimoFeed=E.eventos.at(-1)?.t||0;
+ const ab=Object.values(E.pedidos).filter(p=>p.status==='aberto');
+ $('pedidos').replaceChildren(...(ab.length?ab.map(p=>el('li','',p.msg)):[el('li','nada','Nada pendente com você.')]));
+ const pg=m.paginas?.valor||0,val=CEN.map(([n,v,c])=>[n,pg*v*c*LIQ]);mensal=val[1][1];
+ $('cenarios').replaceChildren(...val.map(([n,v])=>{const d=el('div','cen'),b=el('div','barra'),i=el('i');i.style.transform=`scaleX(${v/val[2][1]||0})`;b.append(i);d.append(el('span','',n),b,el('b','',brl(v)));return d}));
+ $('premissas').textContent=`${pg} páginas de cálculo × ${CEN.map(c=>c[1]).join(', ')} visitas/mês por página × conversão de ${CEN.map(c=>(c[2]*100).toLocaleString('pt-BR')+'%').join(', ')} × ${brl(LIQ)} líquidos por guia (R$ 19,90 menos a taxa da Kiwify de 8,99% + R$ 2,49). Visitas e conversão são suposições, não medições, e valem para o site já indexado, o que leva meses. O contador distribui o cenário provável por segundo.`;
+}
+function roadmap(ts){
+ const vao=Math.min(6*HORA,Math.max(HORA,(Date.now()-E.inicio)*1.12)),fim=Date.now()+vao*.04,ini=fim-vao,pos=(t)=>Math.max(0,Math.min(100,(t-ini)/(fim-ini)*100));
+ const eixo=el('div','eixo'),reg=el('div');for(let i=1;i<6;i++){const s=el('span','',hm(ini+i*vao/6));s.style.left=i/6*100+'%';reg.append(s)}
+ if(innerWidth>620)eixo.append(el('div'));eixo.append(reg);
+ const pistas=Object.keys(NOMES).filter(a=>ts.some(t=>t.agente===a)).map(a=>{const p=cor(el('div','pista'),a),f=el('div','faixa'),fila=el('div','fila'),meus=ts.filter(t=>t.agente===a),niveis=[];
+  meus.filter(t=>t.status!=='fila'&&(t.status==='fazendo'||t.t>ini)).sort((x,y)=>(x.iniciada||x.t)-(y.iniciada||y.t)).forEach(t=>{const de=t.iniciada||t.t,ate=t.status==='fazendo'?Date.now():t.t,l=pos(de),r=Math.min(100,Math.max(pos(ate),l+1.2));
+   let k=niveis.findIndex(x=>x<l);if(k<0)k=niveis.length;niveis[k]=r+.4;
+   const b=el('button','exe '+t.status+(sel===t.id?' sel':''));b.type='button';b.title=t.titulo;b.setAttribute('aria-label',`${t.titulo}, ${ST[t.status]}`);b.style.cssText=`left:${l}%;width:${r-l}%;top:${12+k*24}px`;b.onclick=()=>{sel=t.id;roadmap(Object.values(E.tarefas))};f.append(b)});
+  f.style.minHeight=Math.max(innerWidth>620?68:44,20+niveis.length*24)+'px';
+  const q=meus.filter(t=>t.status==='fila');fila.append(el('span','',q.length?`A seguir${q.length>1?`, mais ${q.length-1} na fila`:''}: `:'Fila vazia'),q[0]?.titulo||'');
+  p.append(el('b','',NOMES[a]),f,fila);return p});
+ $('road').replaceChildren(eixo,...pistas);
+ const t=E.tarefas[sel];$('detalhe').replaceChildren(...(t?[el('b','',t.titulo),` ${NOMES[t.agente]}. ${ST[t.status]}${t.iniciada?`, iniciada às ${hm(t.iniciada)}`:''}, último registro em ${quando(t.t)}.`]:['Toque em uma barra para ver a tarefa.']));
+}
+function pulsar(){if(!E)return;const on=rodando(),algum=Object.keys(NOMES).some(ativo),d=new Date();
+ $('hora').textContent=d.toLocaleTimeString('pt-BR');
+ const min=(65-d.getMinutes())%60;$('vivo').className=on||algum?'on':'';$('vivo').lastChild.textContent=on||algum?'Equipe trabalhando':`Próximo ciclo em cerca de ${min||60} min`;
+ $('ciclo').style.transform=`scaleX(${1-(min||60)/60})`;
+ for(const a in NOMES){const x=a==='gerente'?on||algum:ativo(a),n=$('n-'+a);n.classList.toggle('on',x);n.querySelector('em').textContent=x?'ao vivo':'livre';document.querySelectorAll('.l-'+a).forEach(c=>c.classList.toggle('on',x))}}
+function buscar(){const s=document.createElement('script');s.src='dados.js?'+Date.now();s.onload=s.onerror=()=>s.remove();document.head.append(s)}
+// No site (celular), os dados vêm cifrados de um gist; a chave chega depois do # no link e fica guardada no aparelho.
+const GIST='665af4bf41d6dc126baa5b830ff852e9',web=location.protocol!=='file:';let ultima=0;
+const aviso=(t)=>{$('vivo').className='';$('vivo').lastChild.textContent=t;if(!E)$('resumo').textContent=t};
+async function buscarWeb(){
+ if(document.hidden||Date.now()-ultima<7e4)return;ultima=Date.now();
+ try{const k=location.hash.slice(1)||localStorage.getItem('chave');if(!k)return aviso('Abra pelo link completo, com o código depois do #');
+  const b=(s)=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  // A API aceita 60 leituras por hora por IP; acima disso, o endereço bruto serve uma cópia de até 5 min.
+  const api=await fetch('https://api.github.com/gists/'+GIST).catch(()=>null);
+  const txt=api?.ok?(await api.json()).files['painel.txt'].content:await fetch(`https://gist.githubusercontent.com/erczmmr/${GIST}/raw/painel.txt`).then(r=>{if(!r.ok)throw r.status;return r.text()});
+  const d=b(txt);let claro;
+  try{const chave=await crypto.subtle.importKey('raw',b(k),'AES-GCM',false,['decrypt']);claro=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},chave,d.slice(12))}
+  catch{return aviso('Código do link inválido. Confira o link completo')}
+  localStorage.setItem('chave',k);receber(JSON.parse(new TextDecoder().decode(claro)));
+ }catch{ultima=0;aviso('Sem conexão. Tentando de novo')}}
+if(web){buscarWeb();setInterval(buscarWeb,5000);document.addEventListener('visibilitychange',buscarWeb)}else{buscar();setInterval(buscar,2000)}
+setInterval(pulsar,1000);setInterval(()=>{if(E)roadmap(Object.values(E.tarefas))},60000);
+setInterval(()=>{if(E?.inicio)$('ticker').textContent=brl((Date.now()-E.inicio)/MES*mensal,6)},100);
+</script></body></html>
