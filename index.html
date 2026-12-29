@@ -4,7 +4,7 @@
 <style>
 @font-face{font-family:P;src:url(public-sans-latin.woff2);font-weight:100 900}
 :root{color-scheme:dark;--fundo:#070d18;--sup:#0d1626;--sup2:#13203a;--linha:#20304d;--txt:#e9f0fb;--fraco:#93a6c4;--ouro:#ffc83d;--ok:#46d39a;--bloq:#ff7d72;
---gerente:#ffc83d;--tecnologia:#3dd6e8;--trafego:#6ea8ff;--produto:#c79bff;--conteudo:#ff9f6b;--video:#ff7aa8;--vendas:#46d39a}
+--gerente:#ffc83d;--tecnologia:#3dd6e8;--trafego:#6ea8ff;--produto:#c79bff;--conteudo:#ff9f6b;--video:#ff7aa8;--vendas:#46d39a;--pesquisador:#b8e35a}
 *{box-sizing:border-box}html{scrollbar-color:var(--linha) var(--fundo)}
 body{margin:0;background:var(--fundo);color:var(--txt);font:15px/1.5 P,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(#16233c66 1px,#0000 1px),linear-gradient(90deg,#16233c66 1px,#0000 1px);background-size:44px 44px;mask-image:radial-gradient(90% 65% at 50% 0,#000,#0000)}
@@ -67,8 +67,8 @@ section{margin-top:44px}.cab{display:flex;align-items:baseline;justify-content:s
 <div class="cab" style="margin-top:34px"><h2>Estimativa de ganhos</h2></div><p class="fraco">Acumulado desde o início. É projeção, não dinheiro recebido.</p><p id="ticker">R$ 0,000000</p>
 <p class="fraco" style="margin-top:14px">Por mês, quando o site amadurecer</p><div id="cenarios"></div><details><summary>Como a estimativa é feita</summary><p class="fraco" id="premissas"></p></details></div></section>
 </main><script>
-const NOMES={gerente:'Gerente',tecnologia:'Tecnologia',trafego:'Tráfego',produto:'Produto',conteudo:'Conteúdo',video:'Vídeo',vendas:'Vendas'};
-const ICO={gerente:'M12 3v5M5 21v-5h14v5M12 8v8M9 3h6v5H9z',tecnologia:'M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14',trafego:'M4 18l5-6 4 3 7-9M15 6h5v5',produto:'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',conteudo:'M4 20l1-5L16 4l4 4L9 19zM13 7l4 4',video:'M3 6h12v12H3zM15 10l6-3v10l-6-3',vendas:'M3 5h3l2 10h10l2-7H7M9 20h.01M17 20h.01'};
+const NOMES={gerente:'Gerente',pesquisador:'Pesquisador',tecnologia:'Tecnologia',trafego:'Tráfego',produto:'Produto',conteudo:'Conteúdo',video:'Vídeo',vendas:'Vendas'};
+const ICO={pesquisador:'M10 4a6 6 0 1 0 0 12a6 6 0 0 0 0-12M14.5 14.5L20 20',gerente:'M12 3v5M5 21v-5h14v5M12 8v8M9 3h6v5H9z',tecnologia:'M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14',trafego:'M4 18l5-6 4 3 7-9M15 6h5v5',produto:'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',conteudo:'M4 20l1-5L16 4l4 4L9 19zM13 7l4 4',video:'M3 6h12v12H3zM15 10l6-3v10l-6-3',vendas:'M3 5h3l2 10h10l2-7H7M9 20h.01M17 20h.01'};
 const ST={fila:'Na fila',fazendo:'Em execução',feito:'Concluída',bloqueado:'Bloqueada'};
 // Premissas da estimativa: visitas/mês por página madura e % de visitantes que compram. Ajustar com dados reais.
 const CEN=[['Pessimista',5,.001],['Provável',40,.003],['Otimista',200,.006]],LIQ=19.9*(1-.0899)-2.49,MES=30*864e5,HORA=36e5;
