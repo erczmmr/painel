@@ -141,8 +141,8 @@ async function buscarWeb(){
  try{const k=location.hash.slice(1)||localStorage.getItem('chave');if(!k)return aviso('Abra pelo link completo, com o código depois do #');
   const b=(s)=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
   // A API aceita 60 leituras por hora por IP; acima disso, o endereço bruto serve uma cópia de até 5 min.
-  const api=await fetch('https://api.github.com/gists/'+GIST).catch(()=>null);
-  const txt=api?.ok?(await api.json()).files['painel.txt'].content:await fetch(`https://gist.githubusercontent.com/erczmmr/${GIST}/raw/painel.txt`).then(r=>{if(!r.ok)throw r.status;return r.text()});
+  const api=await fetch('https://api.github.com/gists/'+GIST,{cache:'no-store'}).catch(()=>null);
+  const txt=api?.ok?(await api.json()).files['painel.txt'].content:await fetch(`https://gist.githubusercontent.com/erczmmr/${GIST}/raw/painel.txt`,{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.text()});
   const d=b(txt);let claro;
   try{const chave=await crypto.subtle.importKey('raw',b(k),'AES-GCM',false,['decrypt']);claro=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},chave,d.slice(12))}
   catch{return aviso('Código do link inválido. Confira o link completo')}
