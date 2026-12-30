@@ -55,9 +55,10 @@ dt{color:var(--fraco);font-size:14px;line-height:1.3;white-space:nowrap}dd{font-
 #agente{display:flex;flex-direction:column;min-height:0;flex:1;padding:16px 0 0 22px}
 #agente header{display:flex;align-items:center;gap:12px;padding-right:14px}#agente header h2{font-size:25px;outline:0;display:flex;align-items:center;gap:10px}#agente header h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
 #fechar{margin-left:auto;width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:8px}#fechar:hover{background:#123446}#fechar svg{width:20px;height:20px;stroke:var(--txt);stroke-width:1.8;fill:none}
-#corpo{overflow:auto;padding:8px 20px 28px 0;overflow-wrap:anywhere;scrollbar-width:thin}
+#corpo{flex:1;min-height:90px;overflow:auto;padding:8px 20px 28px 0;overflow-wrap:anywhere;scrollbar-width:thin}
 #corpo h3{font-size:16px;font-weight:600;margin:24px 0 4px}#corpo .agora{font-size:19px;line-height:1.35;font-weight:500;margin-top:2px}#corpo .agora+.fraco{margin-bottom:10px}
 #corpo li{font-size:15px;line-height:1.4;padding:6px 0;color:#d2e8f0}#corpo li small{display:block;font-size:14px;color:var(--fraco)}
+#pedir{padding:12px 20px 18px 0;border-top:1px solid var(--fio)}#pedir label{display:block;font-weight:600;margin-bottom:6px}#recado{width:100%;resize:vertical;min-height:76px;font:inherit;color:var(--txt);background:#061621;border:1px solid #4a7486;border-radius:8px;padding:10px 12px}#recado::placeholder{color:#9dbdca}#mandar{margin-top:8px;width:100%;background:var(--luz);color:#04202b}#mandar:hover{background:#9beaff}#mandar:disabled{background:#123446;color:var(--fraco)}#conversa{max-height:190px;overflow:auto;scrollbar-width:thin}#conversa p{font-size:15px;line-height:1.4;padding:8px 12px;border-radius:10px;margin:0 0 8px;overflow-wrap:anywhere;white-space:pre-line;background:#123446}#conversa p.eu{background:#eefaff;color:#08202c;margin-left:32px}#semcaixa{padding:12px 20px 18px 0}#semcaixa a{color:var(--luz)}
 main>section.baixo{max-width:1500px;margin:72px auto 0;padding:0 28px}.cab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;align-items:baseline;margin-bottom:10px}
 .eixo,.pista{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,380px);gap:0 24px;width:100%}
 .eixo{height:26px;color:var(--fraco);font-size:14px}.eixo div{grid-column:2;position:relative}.eixo span{position:absolute;transform:translateX(-50%)}
@@ -79,7 +80,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var
 .foco #estado{display:none}#voltar{right:12px;top:12px}#estado{left:16px;top:12px}#estado strong{font-size:23px}#estado p{font-size:15px;margin-top:1px}
 #rep{left:12px;right:12px;bottom:12px;justify-content:space-between;gap:10px}
 #lado{border:0;display:block}#telemetria{display:block;padding:28px 16px 8px}#feed{overflow:visible;padding:0}#feed:not(.tudo) li:nth-child(n+9){display:none}#mais{display:block}
-#agente{position:fixed;z-index:9;left:0;right:0;bottom:0;max-height:48svh;padding:8px 0 env(safe-area-inset-bottom) 16px;background:var(--painel);border-top:1px solid var(--luz);border-radius:16px 16px 0 0;animation:sobe .45s cubic-bezier(.16,1,.3,1)}
+#agente{position:fixed;z-index:9;left:0;right:0;bottom:0;max-height:56svh;padding:8px 0 env(safe-area-inset-bottom) 16px;background:var(--painel);border-top:1px solid var(--luz);border-radius:16px 16px 0 0;animation:sobe .45s cubic-bezier(.16,1,.3,1)}
 main>section.baixo{margin-top:52px;padding:0 16px}main>section.fim{grid-template-columns:minmax(0,1fr);padding-bottom:48px}
 .eixo{grid-template-columns:minmax(0,1fr)}.eixo div{grid-column:1}
 .pista{grid-template-columns:minmax(0,1fr);gap:8px;padding:14px 0}.pista .quem{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.pista .faz{order:2}.pista .faixa{order:3}}
@@ -98,17 +99,17 @@ main>section.baixo{margin-top:52px;padding:0 16px}main>section.fim{grid-template
 <button id="voltar" class="botao" type="button" hidden>Ver o escritório</button>
 <div id="rep" hidden><div><b id="rep1"></b><span id="rep2"></span></div><button id="repb" class="botao" type="button"></button></div></section>
 <div id="lado"><section id="telemetria" aria-labelledby="h-tel"><h2 id="h-tel">O que a equipe fez</h2><ul id="feed" tabindex="0" aria-label="Registros, do mais novo ao mais antigo"></ul><button id="mais" type="button"></button></section>
-<section id="agente" aria-labelledby="ag-nome" hidden><header><h2 id="ag-nome" tabindex="-1"></h2><button id="fechar" type="button" aria-label="Fechar leitura do agente"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button></header><div id="corpo" tabindex="0" role="group" aria-label="Leitura do agente"></div></section></div></div>
+<section id="agente" aria-labelledby="ag-nome" hidden><header><h2 id="ag-nome" tabindex="-1"></h2><button id="fechar" type="button" aria-label="Fechar leitura do agente"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button></header><div id="corpo" tabindex="0" role="group" aria-label="Leitura do agente"></div><form id="pedir" hidden><div id="conversa" aria-live="polite"></div><label for="recado">Pedir algo ao Gerente</label><textarea id="recado" rows="3" maxlength="1500" placeholder="Ex.: quero um post sobre férias amanhã"></textarea><button class="botao" id="mandar">Enviar ao Gerente</button></form><p id="semcaixa" class="fraco" hidden></p></section></div></div>
 <section class="baixo"><div class="cab"><h2>Linha do tempo</h2><p class="fraco">As últimas horas (até 6) e o que vem a seguir. Toque em uma linha para ir até a mesa.</p></div><div id="road"></div></section>
 <section class="baixo fim"><div><h2>Estimativa de ganhos</h2><p class="fraco">Acumulado desde o início. É projeção, não dinheiro recebido.</p><p id="ticker">R$ 0,000000</p><p class="fraco">Por mês, quando o site amadurecer</p><div id="cenarios"></div><details><summary>Como a estimativa é feita</summary><p class="fraco" id="premissas"></p></details></div>
-<div><h2>Como ler o escritório</h2><ul id="guia"><li><b>Pessoa na mesa, com a tela acesa:</b> tem tarefa em execução. O título na tela é o da tarefa.</li><li><b>Pessoa no café ou no sofá:</b> está sem tarefa agora.</li><li><b>Caixa levada até o núcleo:</b> uma tarefa foi concluída.</li><li><b>Luz correndo pelo chão e balão:</b> chegou um registro novo daquele agente.</li><li><b>Anel no centro:</b> um bloco por tarefa. Azul, concluída; branco, em execução; escuro, na fila; vermelho, bloqueada.</li><li><b>Reprise:</b> com a equipe parada, o escritório repete os registros reais do último ciclo, em velocidade maior.</li><li>Os gestos, as visitas do Gerente e os desenhos nas telas são ilustração.</li></ul></div></section>
-</main><script src="escritorio.js?v=80d26a2e"></script><script>
-const NOMES={gerente:'Gerente',pesquisador:'Pesquisador',tecnologia:'Tecnologia',trafego:'Tráfego',produto:'Produto',conteudo:'Social media',video:'Editor de vídeo',vendas:'Vendas'};
-const COR={gerente:'#f3ead6',pesquisador:'#8fafff',tecnologia:'#45dcff',trafego:'#4fe3a3',produto:'#ff9d5e',conteudo:'#ff8fba',video:'#cc97ff',vendas:'#ffd257'};
+<div><h2>Como ler o escritório</h2><ul id="guia"><li><b>Pessoa na mesa, com a tela acesa:</b> tem tarefa em execução. O título na tela é o da tarefa.</li><li><b>Pessoa no café ou no sofá:</b> está sem tarefa agora.</li><li><b>Caixa levada até o núcleo:</b> uma tarefa foi concluída.</li><li><b>Luz correndo pelo chão e balão:</b> chegou um registro novo daquele agente.</li><li><b>Anel no centro:</b> um bloco por tarefa. Azul, concluída; branco, em execução; escuro, na fila; vermelho, bloqueada.</li><li><b>Reprise:</b> com a equipe parada, o escritório repete os registros reais do último ciclo com a equipe em ação, em velocidade maior.</li><li>Os gestos, as visitas do Gerente e os desenhos nas telas são ilustração.</li></ul></div></section>
+</main><script src="escritorio.js?v=bc3f5430"></script><script>
+const NOMES={gerente:'Gerente',social:'Social media',designer:'Designer',copy:'Copywriter',editor:'Editor',roteirista:'Roteirista',produto:'Produtos',frontend:'Front-end',backend:'Back-end'};
+const COR={gerente:'#f3ead6',social:'#4fe3a3',designer:'#ff8fba',copy:'#8fafff',editor:'#cc97ff',roteirista:'#ff8d80',produto:'#ff9d5e',frontend:'#45dcff',backend:'#ffd257'};
 const ST={fila:'Na fila',fazendo:'Em execução',feito:'Concluída',bloqueado:'Bloqueada'},IDS=Object.keys(NOMES),MIN=6e4;
 // Premissas da estimativa: visitas/mês por página madura e % de visitantes que compram. Ajustar com dados reais.
 const CEN=[['Pessimista',5,.001],['Provável',40,.003],['Otimista',200,.006]],LIQ=19.9*(1-.0899)-2.49,MES=30*864e5,HORA=36e5;
-// Mesmo limite de log.js (45 min sem registro = ciclo morto). A equipe roda uma vez por dia, às 4h05: 26 h sem registro = dados velhos.
+// Mesmo limite de log.js (45 min sem registro = ciclo morto). A equipe roda uma vez por dia, às 5h05: 26 h sem registro = dados velhos.
 const EXPIRA=45*MIN,VELHO=26*HORA;
 const $=(id)=>document.getElementById(id),brl=(v,d=2)=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const el=(tag,cls,...f)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.append(...f.filter(x=>x!=null));return n};
@@ -130,8 +131,8 @@ const dono=(v)=>v.agente||E.tarefas[v.id]?.agente||'gerente';
 const texto=(v)=>v.tipo==='tarefa'?`${ST[v.status]}: ${v.titulo||E.tarefas[v.id].titulo}`:v.tipo==='ciclo'?(v.acao==='inicio'?'Ciclo iniciado. ':'Ciclo encerrado. ')+v.msg:v.tipo==='pedido'?`Pedido ${v.status}: ${v.msg||E.pedidos[v.id].msg}`:v.tipo==='ganho'?`Venda real: ${brl(v.valor)} (${v.msg})`:v.tipo==='metrica'?`${v.nome}: ${v.valor} (${v.msg})`:v.msg;
 const minhas=(a)=>Object.values(E.tarefas).filter(t=>t.agente===a),fazendo=(a)=>minhas(a).filter(t=>t.status==='fazendo').sort((x,y)=>(y.iniciada||y.t)-(x.iniciada||x.t));
 const placar=(a)=>{const ts=a==='gerente'?Object.values(E.tarefas):minhas(a);return[ts.filter(t=>t.status==='feito').length,ts.length]};
-// Cada fila aparece em quem cuida dela: posts no Social media, render no Editor de vídeo, saldo de tokens no Gerente.
-const saldo=(k)=>E.metricas[k]?Math.max(0,100-E.metricas[k].valor):null,resumoDe=(a)=>a==='conteudo'&&E.posts?`${E.posts.length} posts na fila`:a==='video'&&E.render?.length?`render: ${Math.floor(E.render[0].feitos/E.render[0].total*100)}%`:a==='gerente'&&saldo('uso_semana')!=null?`tokens: ${saldo('uso_semana')}% da semana`:'';
+// Cada fila aparece em quem cuida dela: posts no Social media, render no Editor, saldo de tokens no Gerente.
+const saldo=(k)=>E.metricas[k]?Math.max(0,100-E.metricas[k].valor):null,resumoDe=(a)=>a==='social'&&E.posts?`${E.posts.length} posts na fila`:a==='editor'&&E.render?.length?`render: ${Math.floor(E.render[0].feitos/E.render[0].total*100)}%`:a==='gerente'&&saldo('uso_semana')!=null?`tokens: ${saldo('uso_semana')}% da semana`:'';
 const barra=(t,k,s)=>{const i=el('i');i.style.cssText=`display:block;height:8px;border-radius:4px;margin:5px 0 3px;background:linear-gradient(90deg,var(--luz) ${k}%,var(--fio) 0)`;return el('li','',t,i,el('small','',s))};
 const oQueFaz=(a)=>fazendo(a)[0]?.titulo||E.eventos.findLast(v=>v.agente===a&&v.tipo==='passo')?.msg||(a==='gerente'?E.ciclo?.msg:'')||minhas(a).filter(t=>t.status==='feito').sort((x,y)=>y.t-x.t).map(t=>'Última entrega: '+t.titulo)[0]||'Ainda sem execução registrada';
 
@@ -175,9 +176,16 @@ let volta=null;
 function abrir(a){if(a&&!E)return;const antes=sel;sel=a;IDS.forEach(x=>nos[x].b.setAttribute('aria-expanded',String(x===a)));$('agente').hidden=!a;$('telemetria').hidden=!!a&&largo();$('voltar').hidden=!a;$('centro').classList.toggle('foco',!!a);
  if(a){if(!antes)volta=document.activeElement;leitura();$('corpo').scrollTop=0;if(!largo())$('palco').scrollIntoView({behavior:calmo.matches?'auto':'smooth'});$('ag-nome').focus({preventScroll:true})}
  else if(antes)(volta?.isConnected?volta:nos[antes].b).focus({preventScroll:true});
- cena?.selecionar(a)}
+ caixa();cena?.selecionar(a)}
 $('tudo').onclick=()=>{const a=$('alerta').classList.toggle('aberto');$('tudo').textContent=a?'Mostrar menos':'Ler tudo';$('tudo').setAttribute('aria-expanded',a);medir()};
 $('fechar').onclick=$('voltar').onclick=()=>abrir(null);addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)abrir(null)});
+// Pedidos ao Gerente: só na versão aberta pelo servidor deste computador (painel/servidor.mjs).
+const casa=location.hostname==='127.0.0.1'&&location.port==='8799';let ocupado=false,falasG='';
+function caixa(){const g=sel==='gerente';$('pedir').hidden=!g||!casa;$('semcaixa').hidden=!g||casa;if(g&&casa)conversar();
+ if(g&&!casa&&!$('semcaixa').childNodes.length){if(location.protocol==='file:'){const l=el('a','','http://127.0.0.1:8799');l.href='http://127.0.0.1:8799/';$('semcaixa').append('Para fazer pedidos ao Gerente, abra o painel por ',l)}else $('semcaixa').append('Os pedidos ao Gerente funcionam no painel aberto no computador.')}}
+async function conversar(){const r=await fetch('/conversa').then(r=>r.json()).catch(()=>null);if(!r)return;const s=JSON.stringify(r);if(s===falasG)return;falasG=s;ocupado=r.pensando;$('mandar').disabled=ocupado;$('mandar').textContent=ocupado?'O Gerente está respondendo':'Enviar ao Gerente';$('conversa').replaceChildren(...r.falas.slice(-12).map(f=>el('p',f.de==='eric'?'eu':'',f.texto)));$('conversa').scrollTop=1e6}
+$('pedir').onsubmit=async e=>{e.preventDefault();const t=$('recado').value.trim();if(!t||ocupado)return;ocupado=true;$('mandar').disabled=true;const r=await fetch('/pedir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texto:t})}).then(async r=>r.ok?null:(await r.json()).erro).catch(()=>'O painel perdeu a conexão. Tente de novo.');if(r){$('conversa').append(el('p','',r));$('conversa').scrollTop=1e6;ocupado=false;$('mandar').disabled=false}else{$('recado').value='';conversar()}};
+$('recado').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))$('pedir').requestSubmit()};setInterval(()=>{if(casa&&sel==='gerente'&&!document.hidden)conversar()},2500);
 function leitura(){
  const a=sel,ts=minhas(a),f=fazendo(a),[fe,tot]=placar(a),on=ligado(a),por=(s)=>ts.filter(t=>t.status===s).sort((x,y)=>y.t-x.t),c=[];
  const lista=(h,itens)=>{if(itens.length)c.push(el('h3','',h),el('ul','',...itens))};
@@ -187,17 +195,17 @@ function leitura(){
  else c.push(el('p','agora',a==='gerente'&&on?'Coordenando o ciclo':'Livre agora'),el('p','fraco',a==='gerente'&&on&&E.ciclo?.msg||'Nenhuma tarefa em execução.'));
  c.push(el('p','fraco',`${fe} de ${tot} ${a==='gerente'?'tarefas da equipe concluídas':'tarefas concluídas'}`));
  if(a==='gerente')lista('Tokens do plano que restam',[['uso_5h','Limite de 5 horas'],['uso_semana','Limite da semana']].filter(([k])=>E.metricas[k]).map(([k,n])=>barra(`${n}: ${saldo(k)}%`,saldo(k),`Medido em ${quando(E.metricas[k].t)}. ${E.metricas[k].msg}`)));
- if(a==='video')lista('Renderização',(E.render||[]).map(r=>barra(r.id,r.feitos/r.total*100,`${r.feitos} de ${r.total} quadros. Só roda das 4h às 7h`)));
- if(a==='conteudo')lista(`Fila de posts (${(E.posts||[]).length})`,(E.posts||[]).map(p=>el('li','',p.titulo,el('small','',`${p.rede}, ${quando(p.t)}${p.erro?'. Precisa de conferência':''}`))));
+ if(a==='editor')lista('Renderização',(E.render||[]).map(r=>barra(r.id,r.feitos/r.total*100,`${r.feitos} de ${r.total} quadros. Só roda das 4h às 7h`)));
+ if(a==='social')lista(`Fila de posts (${(E.posts||[]).length})`,(E.posts||[]).map(p=>el('li','',p.titulo,el('small','',`${p.rede}, ${quando(p.t)}${p.erro?'. Precisa de conferência':''}`))));
  lista('Últimos passos',E.eventos.filter(v=>v.tipo==='passo'&&v.agente===a).slice(-4).reverse().map(v=>el('li','',v.msg,el('small','',quando(v.t)))));
  lista('Últimas entregas',por('feito').slice(0,5).map(t=>el('li','',t.titulo,el('small','',`Concluída em ${quando(t.t)}${t.iniciada&&t.t-t.iniciada>=MIN?`, depois de ${dura(t.t-t.iniciada)}`:''}`))));
- lista('Fila',ts.filter(t=>t.status==='fila').map(t=>el('li','',t.titulo)));
+ lista('O que falta fazer',ts.filter(t=>t.status==='fila').map(t=>el('li','',t.titulo)));
  lista('Bloqueadas',por('bloqueado').map(t=>el('li','',t.titulo,el('small','',`Desde ${quando(t.t)}`))));
  $('corpo').replaceChildren(...c);
 }
 
 /* Reprise: refaz no escritório os registros reais do último ciclo encerrado */
-function gravacao(){const ev=E.eventos;let f=ev.findLastIndex(v=>v.tipo==='ciclo'&&v.acao==='fim');if(f<0)return null;let i=f-1;while(i>0&&!(ev[i].tipo==='ciclo'&&ev[i].acao==='inicio'))i--;const l=ev.slice(Math.max(0,i),f+1);return l.length>3?l:null}
+function gravacao(){const ev=E.eventos,cs=[];let ini=0;ev.forEach((v,i)=>{if(v.tipo!=='ciclo')return;if(v.acao==='inicio')ini=i;else cs.push(ev.slice(ini,i+1))});const bons=cs.filter(l=>l.length>3);return bons.findLast(l=>new Set(l.filter(v=>v.tipo==='passo').map(dono)).size>3)||bons.at(-1)||null} // o mais recente com a equipe em ação
 const situacao=()=>{const s={};for(const a of IDS){const f=fazendo(a)[0],on=ligado(a);s[a]={on,titulo:on?(f?.titulo||(a==='gerente'?E.ciclo?.msg||'Coordenando o ciclo':'')):''}}return s};
 function iniciar(){const l=gravacao();if(!l||!cena)return;rep={l,i:0,t:null,n:{}};cena.agentes(Object.fromEntries(IDS.map(a=>[a,{on:false,titulo:''}])),true);cena.ambiente(true,false);proximo()}
 function proximo(){if(!rep)return;const v=rep.l[rep.i];if(!v){rep.t=setTimeout(()=>{if(rep)iniciar()},9000);cena.ambiente(false,false);return pulsar()}
@@ -230,13 +238,13 @@ function rotulos(){if(!E)return;const s=rep?null:situacao();
 function pulsar(){
  const d=new Date();escreve($('hora'),d.toLocaleTimeString('pt-BR'));
  if(!E){if(falha){escreve($('n1'),'Sem dados');escreve($('resumo'),falha)}return}
- const v=vivo(),i=idade(),prox=new Date(d.getFullYear(),d.getMonth(),d.getDate()+(d.getHours()*60+d.getMinutes()>=245?1:0),4,5),velho=E.eventos.length&&i>=VELHO,u=fim();
+ const v=vivo(),i=idade(),prox=new Date(d.getFullYear(),d.getMonth(),d.getDate()+(d.getHours()*60+d.getMinutes()>=305?1:0),5,5),velho=E.eventos.length&&i>=VELHO,u=fim();
  $('n1').className=v?'ao':'';escreve($('n1'),v?'Equipe trabalhando':velho?'Sem registro novo':E.ciclo?.acao==='inicio'?'Ciclo sem sinal':'Equipe no intervalo');
- escreve($('n2'),v?(E.ciclo?.acao==='inicio'?`Ciclo ${E.ciclos}, há ${dura(Date.now()-E.ciclo.t)}`:`Último registro há ${dura(i)}`):velho?`Último registro há ${dura(i)}`:`Volta às 4h05, em ${dura(prox-d)}`);
+ escreve($('n2'),v?(E.ciclo?.acao==='inicio'?`Ciclo ${E.ciclos}, há ${dura(Date.now()-E.ciclo.t)}`:`Último registro há ${dura(i)}`):velho?`Último registro há ${dura(i)}`:`Volta às 5h05, em ${dura(prox-d)}`);
  $('dados').className='fraco'+(velho||falha?' velho':'');
  escreve($('dados'),falha?`${falha}. ${u?'Dados de '+quando(u):''}`:!u?'Sem registros':velho?`Dados de ${quando(u)}`:`Atualizado às ${hm(u)}`);
  const g=!v&&cena&&!calmo.matches&&gravacao();$('rep').hidden=!g;
- if(g){escreve($('rep1'),rep?`Reprise${largo()?' do último ciclo':''}: ${hm(rep.agora||g[0].t)}`:'Escritório agora');escreve($('rep2'),rep?`${quando(g[0].t)} a ${hm(g.at(-1).t)}, acelerado`:'Ninguém com tarefa em execução');escreve($('repb'),rep?'Ver como está agora':'Ver a reprise')}
+ if(g){escreve($('rep1'),rep?`Reprise${largo()?' de um ciclo real':''}: ${hm(rep.agora||g[0].t)}`:'Escritório agora');escreve($('rep2'),rep?`${quando(g[0].t)} a ${hm(g.at(-1).t)}, acelerado`:'Ninguém com tarefa em execução');escreve($('repb'),rep?'Ver como está agora':'Ver a reprise')}
  if(cena&&v&&rep)parar();
  if(cena&&!rep){if(g&&!semRep)iniciar();else{cena.agentes(situacao());cena.ambiente(v,pendente())}}
  if(v)semRep=false;rotulos();
