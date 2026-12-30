@@ -103,7 +103,7 @@ main>section.baixo{margin-top:52px;padding:0 16px}main>section.fim{grid-template
 <section class="baixo fim"><div><h2>Estimativa de ganhos</h2><p class="fraco">Acumulado desde o início. É projeção, não dinheiro recebido.</p><p id="ticker">R$ 0,000000</p><p class="fraco">Por mês, quando o site amadurecer</p><div id="cenarios"></div><details><summary>Como a estimativa é feita</summary><p class="fraco" id="premissas"></p></details></div>
 <div><h2>Como ler o escritório</h2><ul id="guia"><li><b>Pessoa na mesa, com a tela acesa:</b> tem tarefa em execução. O título na tela é o da tarefa.</li><li><b>Pessoa no café ou no sofá:</b> está sem tarefa agora.</li><li><b>Caixa levada até o núcleo:</b> uma tarefa foi concluída.</li><li><b>Luz correndo pelo chão e balão:</b> chegou um registro novo daquele agente.</li><li><b>Anel no centro:</b> um bloco por tarefa. Azul, concluída; branco, em execução; escuro, na fila; vermelho, bloqueada.</li><li><b>Reprise:</b> com a equipe parada, o escritório repete os registros reais do último ciclo, em velocidade maior.</li><li>Os gestos, as visitas do Gerente e os desenhos nas telas são ilustração.</li></ul></div></section>
 </main><script src="escritorio.js?v=80d26a2e"></script><script>
-const NOMES={gerente:'Gerente',pesquisador:'Pesquisador',tecnologia:'Tecnologia',trafego:'Tráfego',produto:'Produto',conteudo:'Conteúdo',video:'Vídeo',vendas:'Vendas'};
+const NOMES={gerente:'Gerente',pesquisador:'Pesquisador',tecnologia:'Tecnologia',trafego:'Tráfego',produto:'Produto',conteudo:'Social media',video:'Editor de vídeo',vendas:'Vendas'};
 const COR={gerente:'#f3ead6',pesquisador:'#8fafff',tecnologia:'#45dcff',trafego:'#4fe3a3',produto:'#ff9d5e',conteudo:'#ff8fba',video:'#cc97ff',vendas:'#ffd257'};
 const ST={fila:'Na fila',fazendo:'Em execução',feito:'Concluída',bloqueado:'Bloqueada'},IDS=Object.keys(NOMES),MIN=6e4;
 // Premissas da estimativa: visitas/mês por página madura e % de visitantes que compram. Ajustar com dados reais.
@@ -130,6 +130,9 @@ const dono=(v)=>v.agente||E.tarefas[v.id]?.agente||'gerente';
 const texto=(v)=>v.tipo==='tarefa'?`${ST[v.status]}: ${v.titulo||E.tarefas[v.id].titulo}`:v.tipo==='ciclo'?(v.acao==='inicio'?'Ciclo iniciado. ':'Ciclo encerrado. ')+v.msg:v.tipo==='pedido'?`Pedido ${v.status}: ${v.msg||E.pedidos[v.id].msg}`:v.tipo==='ganho'?`Venda real: ${brl(v.valor)} (${v.msg})`:v.tipo==='metrica'?`${v.nome}: ${v.valor} (${v.msg})`:v.msg;
 const minhas=(a)=>Object.values(E.tarefas).filter(t=>t.agente===a),fazendo=(a)=>minhas(a).filter(t=>t.status==='fazendo').sort((x,y)=>(y.iniciada||y.t)-(x.iniciada||x.t));
 const placar=(a)=>{const ts=a==='gerente'?Object.values(E.tarefas):minhas(a);return[ts.filter(t=>t.status==='feito').length,ts.length]};
+// Cada fila aparece em quem cuida dela: posts no Social media, render no Editor de vídeo, saldo de tokens no Gerente.
+const saldo=(k)=>E.metricas[k]?Math.max(0,100-E.metricas[k].valor):null,resumoDe=(a)=>a==='conteudo'&&E.posts?`${E.posts.length} posts na fila`:a==='video'&&E.render?.length?`render: ${Math.floor(E.render[0].feitos/E.render[0].total*100)}%`:a==='gerente'&&saldo('uso_semana')!=null?`tokens: ${saldo('uso_semana')}% da semana`:'';
+const barra=(t,k,s)=>{const i=el('i');i.style.cssText=`display:block;height:8px;border-radius:4px;margin:5px 0 3px;background:linear-gradient(90deg,var(--luz) ${k}%,var(--fio) 0)`;return el('li','',t,i,el('small','',s))};
 const oQueFaz=(a)=>fazendo(a)[0]?.titulo||E.eventos.findLast(v=>v.agente===a&&v.tipo==='passo')?.msg||(a==='gerente'?E.ciclo?.msg:'')||minhas(a).filter(t=>t.status==='feito').sort((x,y)=>y.t-x.t).map(t=>'Última entrega: '+t.titulo)[0]||'Ainda sem execução registrada';
 
 function contar(n,v,fmt=String){const de=n.v??0;if(n.v===v)return;n.v=v;if(calmo.matches||document.hidden)return void(n.textContent=fmt(v));const t0=performance.now();
@@ -183,6 +186,9 @@ function leitura(){
  else if(f.length)f.forEach(t=>c.push(el('p','agora',t.titulo),el('p','fraco',on?`Em execução há ${dura(Date.now()-(t.iniciada||t.t))}, desde ${hm(t.iniciada||t.t)}`:`Em execução desde ${quando(t.iniciada||t.t)}, sem sinal há ${dura(idade())}`)));
  else c.push(el('p','agora',a==='gerente'&&on?'Coordenando o ciclo':'Livre agora'),el('p','fraco',a==='gerente'&&on&&E.ciclo?.msg||'Nenhuma tarefa em execução.'));
  c.push(el('p','fraco',`${fe} de ${tot} ${a==='gerente'?'tarefas da equipe concluídas':'tarefas concluídas'}`));
+ if(a==='gerente')lista('Tokens do plano que restam',[['uso_5h','Limite de 5 horas'],['uso_semana','Limite da semana']].filter(([k])=>E.metricas[k]).map(([k,n])=>barra(`${n}: ${saldo(k)}%`,saldo(k),`Medido em ${quando(E.metricas[k].t)}. ${E.metricas[k].msg}`)));
+ if(a==='video')lista('Renderização',(E.render||[]).map(r=>barra(r.id,r.feitos/r.total*100,`${r.feitos} de ${r.total} quadros. Só roda das 4h às 7h`)));
+ if(a==='conteudo')lista(`Fila de posts (${(E.posts||[]).length})`,(E.posts||[]).map(p=>el('li','',p.titulo,el('small','',`${p.rede}, ${quando(p.t)}${p.erro?'. Precisa de conferência':''}`))));
  lista('Últimos passos',E.eventos.filter(v=>v.tipo==='passo'&&v.agente===a).slice(-4).reverse().map(v=>el('li','',v.msg,el('small','',quando(v.t)))));
  lista('Últimas entregas',por('feito').slice(0,5).map(t=>el('li','',t.titulo,el('small','',`Concluída em ${quando(t.t)}${t.iniciada&&t.t-t.iniciada>=MIN?`, depois de ${dura(t.t-t.iniciada)}`:''}`))));
  lista('Fila',ts.filter(t=>t.status==='fila').map(t=>el('li','',t.titulo)));
@@ -219,7 +225,7 @@ function posicoes(p,W,H,v){if(Math.abs(v-vao)>6&&!sel){vao=v;$('centro').style.s
  const postos=[];for(const f of falas){const s=p[f.a].sentado&&!sel,q=s?p[f.a].mesa:p[f.a].cabeca;nos[f.a].b.classList.toggle('fala-aqui',s);let x=Math.max(8,Math.min(W-f.w-8,q[0]-f.w/2)),y=Math.max(largo()?8:64,Math.min(H-f.h-8,q[1]-(s&&!p[f.a].frente?0:f.h+(s?0:6))));for(const o of postos)if(x<o[0]+o[2]+8&&x+f.w+8>o[0]&&y<o[1]+o[3]+8&&y+f.h+8>o[1])y=Math.max(8,o[1]-f.h-10);postos.push([x,y,f.w,f.h]);f.n.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;f.n.style.visibility=''}}
 function rotulos(){if(!E)return;const s=rep?null:situacao();
  for(const a of IDS){const n=nos[a],r=rep?.n[a]?.at(-1),on=rep?!!r:s[a].on,f=fazendo(a)[0],tit=rep?r?.[1]||'':s[a].titulo;n.b.classList.toggle('on',on);
-  escreve(n.em,rep?(on?'':'no café'):!on?(f?'sem sinal':'no café'):f?`há ${dura(Date.now()-(f.iniciada||f.t))}`:'coordenando');escreve(n.i,on?tit:'');tam[a]=[n.b.offsetWidth,n.b.offsetHeight]}}
+  escreve(n.em,rep?(on?'':'no café'):!on?(f?'sem sinal':'no café'):f?`há ${dura(Date.now()-(f.iniciada||f.t))}`:'coordenando');const xt=resumoDe(a);if(xt)n.em.textContent=xt;escreve(n.i,on?tit:'');tam[a]=[n.b.offsetWidth,n.b.offsetHeight]}}
 
 function pulsar(){
  const d=new Date();escreve($('hora'),d.toLocaleTimeString('pt-BR'));
