@@ -116,17 +116,17 @@ const el=(tag,cls,...f)=>{const n=document.createElement(tag);if(cls)n.className
 const hm=(t)=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),quando=(t)=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+hm(t);
 const dura=(ms)=>{const m=Math.max(0,Math.floor(ms/MIN)),h=Math.floor(m/60);return h>=48?`${Math.floor(h/24)} dias`:h?`${h} h ${String(m%60).padStart(2,'0')}`:`${m||'<1'} min`};
 const calmo=matchMedia('(prefers-reduced-motion:reduce)');
-let E=null,assinatura='',ultimoFeed=0,mensal=0,sel=null,falha='',cena=null,rep=null,semRep=false;
+let E=null,ultVivo='',assinatura='',ultimoFeed=0,mensal=0,sel=null,falha='',cena=null,rep=null,semRep=false;
 const escreve=(n,t)=>{if(n.textContent!==t)n.textContent=t},largo=()=>innerWidth>1023;
 
 const nos={};
 IDS.forEach(a=>{const b=el('button','no');b.type='button';b.style.setProperty('--c',COR[a]);b.setAttribute('aria-expanded','false');b.append(el('b','',NOMES[a]),el('em'),el('i'));b.onclick=()=>abrir(sel===a?null:a);$('centro').append(b);nos[a]={b,em:b.children[1],i:b.children[2]}});
 
-window.receber=(e)=>{E=e;falha='';const s=JSON.stringify(e.eventos.at(-1)||'');if(s!==assinatura||!$('feed').childNodes.length){assinatura=s;desenhar()}pulsar()};
+window.receber=(e)=>{E=e;falha='';const s=JSON.stringify(e.eventos.at(-1)||'');if(s!==assinatura||!$('feed').childNodes.length){assinatura=s;desenhar()}const o=e.aoVivo,k=o?o.agente+o.msg:'';if(k!==ultVivo){ultVivo=k;if(o&&cena){if(rep)parar();mostrar({tipo:'passo',...o})}}pulsar()};
 const fim=()=>E.eventos.at(-1)?.t||0,idade=()=>Date.now()-fim();
 const rodando=()=>E.ciclo?.acao==='inicio'&&idade()<EXPIRA;
 const ativo=(a)=>idade()<EXPIRA&&Object.values(E.tarefas).some(t=>t.agente===a&&t.status==='fazendo');
-const vivo=()=>rodando()||IDS.some(ativo),ligado=(a)=>a==='gerente'?vivo():ativo(a);
+const vivo=()=>rodando()||IDS.some(ativo)||IDS.some(recente),ligado=(a)=>a==='gerente'?vivo():ativo(a);
 const dono=(v)=>v.agente||E.tarefas[v.id]?.agente||'gerente';
 const texto=(v)=>v.tipo==='tarefa'?`${ST[v.status]}: ${v.titulo||E.tarefas[v.id].titulo}`:v.tipo==='ciclo'?(v.acao==='inicio'?'Ciclo iniciado. ':'Ciclo encerrado. ')+v.msg:v.tipo==='pedido'?`Pedido ${v.status}: ${v.msg||E.pedidos[v.id].msg}`:v.tipo==='ganho'?`Venda real: ${brl(v.valor)} (${v.msg})`:v.tipo==='metrica'?`${v.nome}: ${v.valor} (${v.msg})`:v.msg;
 const minhas=(a)=>Object.values(E.tarefas).filter(t=>t.agente===a),fazendo=(a)=>minhas(a).filter(t=>t.status==='fazendo').sort((x,y)=>(y.iniciada||y.t)-(x.iniciada||x.t));
@@ -146,7 +146,7 @@ function desenhar(){
  contar($('real'),E.ganhos.reduce((s,g)=>s+g.valor,0),brl);if(!$('real').v)$('real').textContent=brl(0);
  $('real').title=m.vendas?`Kiwify, conferido em ${quando(m.vendas.t)}`:'Ainda não conferido na Kiwify';
  metrica($('k-vendas'),m.vendas?.valor);metrica($('k-visitas'),m.visitas_mes?.valor);metrica($('k-paginas'),m.paginas?.valor);
- $('k-tarefas').textContent=`${q('feito')} de ${ts.length}`;
+ $('k-tarefas').textContent=`${q('feito')}/${ts.length}`;
  $('feed').replaceChildren(...(E.eventos.length?[...E.eventos].reverse().map(v=>{const h=el('time','',hm(v.t)),a=dono(v);h.title=quando(v.t);const l=el('li',(ultimoFeed&&v.t>ultimoFeed?'novo ':'')+(v.tipo==='ganho'?'venda':v.tipo==='pedido'&&v.status==='aberto'?'pedido':''),h,el('b','',NOMES[a]||a),el('span','',texto(v)));l.style.setProperty('--c',COR[a]);return l}):[el('li','','Nenhum registro ainda. O primeiro aparece aqui assim que a equipe começar.')]));
  rotuloMais();
  const novos=ultimoFeed?E.eventos.filter(v=>v.t>ultimoFeed):[];ultimoFeed=fim();
@@ -207,9 +207,9 @@ function leitura(){
 
 /* Reprise: refaz no escritório os registros reais do último ciclo encerrado */
 function gravacao(){const ev=E.eventos,cs=[];let ini=0;ev.forEach((v,i)=>{if(v.tipo!=='ciclo')return;if(v.acao==='inicio')ini=i;else cs.push(ev.slice(ini,i+1))});const bons=cs.filter(l=>l.length>3);return bons.findLast(l=>new Set(l.filter(v=>v.tipo==='passo').map(dono)).size>3)||bons.at(-1)||null} // o mais recente com a equipe em ação
-// Tarefa curta termina antes de a pessoa chegar à mesa: quem registrou algo no último minuto continua lá, com o aviso "acabou de registrar".
-const recente=(a)=>a==='gerente'||!vivo()?null:E.eventos.findLast(v=>v.agente===a&&v.tipo==='passo'&&Date.now()-v.t<6e4)||null;
-const situacao=()=>{const s={};for(const a of IDS){const f=fazendo(a)[0],q=recente(a),on=ligado(a)||!!q;s[a]={on,titulo:on?(f?.titulo||q?.msg||(a==='gerente'?E.ciclo?.msg||'Coordenando o ciclo':'')):''}}return s};
+// Tarefa curta termina antes de a pessoa chegar à mesa: quem registrou ou entregou algo no último minuto continua lá, com o aviso "acabou de registrar".
+const recente=(a)=>a==='gerente'?null:E.eventos.findLast(v=>Date.now()-v.t<6e4&&(v.tipo==='passo'||v.tipo==='tarefa'&&v.status==='feito')&&dono(v)===a)||null;
+const situacao=()=>{const s={};for(const a of IDS){const f=fazendo(a)[0],q=recente(a),on=ligado(a)||!!q;s[a]={on,titulo:on?((E.aoVivo?.agente===a&&E.aoVivo.msg)||f?.titulo||(q&&texto(q))||(a==='gerente'?E.ciclo?.msg||'Coordenando o ciclo':'')):''}}return s};
 function iniciar(){const l=gravacao();if(!l||!cena)return;rep={l,i:0,t:null,n:{}};cena.agentes(Object.fromEntries(IDS.map(a=>[a,{on:false,titulo:''}])),true);cena.ambiente(true,false);proximo()}
 function proximo(){if(!rep)return;const v=rep.l[rep.i];if(!v){rep.t=setTimeout(()=>{if(rep)iniciar()},9000);cena.ambiente(false,false);return pulsar()}
  if(document.hidden||calmo.matches){rep.t=setTimeout(proximo,1000);return}
@@ -245,7 +245,7 @@ function pulsar(){
  $('n1').className=v?'ao':'';escreve($('n1'),v?'Equipe trabalhando':velho?'Sem registro novo':E.ciclo?.acao==='inicio'?'Ciclo sem sinal':'Equipe no intervalo');
  escreve($('n2'),v?(E.ciclo?.acao==='inicio'?`Ciclo ${E.ciclos}, há ${dura(Date.now()-E.ciclo.t)}`:`Último registro há ${dura(i)}`):velho?`Último registro há ${dura(i)}`:`Volta às 5h05, em ${dura(prox-d)}`);
  $('dados').className='fraco'+(velho||falha?' velho':'');
- escreve($('dados'),falha?`${falha}. ${u?'Dados de '+quando(u):''}`:!u?'Sem registros':velho?`Dados de ${quando(u)}`:`Atualizado às ${hm(u)}`);
+ escreve($('dados'),falha?`${falha}. ${u?'Dados de '+quando(u):''}`:!u?'Sem registros':velho?`Dados de ${quando(u)}`:direto?'Ao vivo':`Atualizado às ${hm(u)}`);
  const g=!v&&cena&&!calmo.matches&&gravacao();$('rep').hidden=!g;
  if(g){escreve($('rep1'),rep?`Reprise${largo()?' de um ciclo real':''}: ${hm(rep.agora||g[0].t)}`:'Escritório agora');escreve($('rep2'),rep?`${quando(g[0].t)} a ${hm(g.at(-1).t)}, acelerado`:'Ninguém com tarefa em execução');escreve($('repb'),rep?'Ver como está agora':'Ver a reprise')}
  if(cena&&v&&rep)parar();
@@ -257,12 +257,17 @@ let larga=largo();addEventListener('resize',()=>{const l=largo();if(l!==larga){l
 try{cena=Escritorio($('tela'),{calmo,rotulos:posicoes,tocar:a=>{if(a!==sel)abrir(a)},folha:()=>largo()?0:$('centro').clientHeight*.21,info:a=>({nome:NOMES[a],placar:E?`${placar(a)[0]} de ${placar(a)[1]} tarefas feitas`:'',colunas:E?['fila','fazendo','feito'].map(s=>Object.values(E.tarefas).filter(t=>t.status===s).length):[0,0,0]})})}
 catch(err){console.error(err);$('centro').hidden=true;$('palco').style.cssText='display:block;height:auto'} // sem WebGL ficam a lista, a linha do tempo e os números
 
-function buscar(){const s=document.createElement('script');s.src='dados.js?'+Date.now();s.onload=s.onerror=()=>s.remove();document.head.append(s)}
+// Ao vivo: no computador da equipe, lê painel/servidor.mjs a cada segundo. Sem ele (ou no celular), usa o arquivo ou a cópia da nuvem.
+let direto=false,proxDireto=0,lendo=false;const mesa=matchMedia('(pointer:fine)').matches;
+async function aoVivo(){if(document.hidden||lendo||!mesa||Date.now()<proxDireto)return;if(GER&&!chaveG())return;lendo=true;
+ const r=await gf('/estado',{signal:AbortSignal.timeout(direto?4000:30000)}).then(r=>r.ok?r.json():null).catch(()=>null);lendo=false;direto=!!r?.eventos;if(direto)receber(r);else proxDireto=Date.now()+1e4}
+setInterval(aoVivo,1000);
+function buscar(){if(direto)return;const s=document.createElement('script');s.src='dados.js?'+Date.now();s.onload=s.onerror=()=>s.remove();document.head.append(s)}
 // No site (celular), os dados vêm cifrados de um gist; a chave chega depois do # no link e fica guardada no aparelho.
 const GIST='665af4bf41d6dc126baa5b830ff852e9',web=location.protocol==='https:';let ultima=0;
 const aviso=(t)=>{falha=t;pulsar()};
 async function buscarWeb(){
- if(document.hidden||Date.now()-ultima<7e4)return;ultima=Date.now();
+ if(direto||document.hidden||Date.now()-ultima<7e4)return;ultima=Date.now();
  try{const k=location.hash.slice(1)||localStorage.getItem('chave');if(!k)return aviso('Abra pelo link completo, com o código depois do #');
   const b=(s)=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
   // A API aceita 60 leituras por hora por IP; acima disso, o endereço bruto serve uma cópia de até 5 min.
