@@ -47,7 +47,7 @@ function montar() {
     else c.append(sv('circle', { r: r + 17, class: 'giro', 'stroke-width': 1.2, 'stroke-dasharray': '46 14 6 14' }), sv('circle', { r: r + 22, class: 'giro volta', 'stroke-width': 3, 'stroke-dasharray': '1 11' }));
     const arco = sv('circle', { r: r + 9, class: 'arco', transform: 'rotate(-90)', 'stroke-dasharray': `0 ${P}` }); c.append(sv('circle', { r: r + 9, class: 'trilho' }), arco, sv('circle', { r, class: 'disco' })); if (nuc) c.append(sv('circle', { r: r - 6, fill: 'url(#sol)', class: 'pulso' }));
     c.append(sv('path', { d: IC[a.id], class: 'ico', transform: nuc ? 'scale(1.9) translate(-12 -12)' : 'scale(1.35) translate(-12 -12)', ...(nuc && { style: 'stroke:#03130c;stroke-width:1.6' }) }));
-    const l2 = tx('linha2', r + (nuc ? 84 : 58)), nome = tx('nome', r + (nuc ? 66 : 40), a.nome); g.append(c, nome, l2);
+    const l2 = tx('linha2', r + (nuc ? 84 : 58)), nome = tx(a.id === 'social' ? 'nome cora' : 'nome', r + (nuc ? 66 : 40), a.nome); g.append(c, nome, l2);
     g.onclick = () => escolher(a.id); g.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); escolher(a.id) } }; dica(g, () => { const b = D.agentes.find((x) => x.id === a.id), n = D.numeros.agentes[a.id]; return `${b.nome}. ${b.papel}. ${num(n.passos[0])} passos em 7 dias.${b.agora ? ' Agora: ' + b.agora : ''}` });
     nos[a.id] = { g, arco, l2, P }; m.append(g) });
   posicionar(); ligados = '';
