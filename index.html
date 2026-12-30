@@ -207,7 +207,9 @@ function leitura(){
 
 /* Reprise: refaz no escritório os registros reais do último ciclo encerrado */
 function gravacao(){const ev=E.eventos,cs=[];let ini=0;ev.forEach((v,i)=>{if(v.tipo!=='ciclo')return;if(v.acao==='inicio')ini=i;else cs.push(ev.slice(ini,i+1))});const bons=cs.filter(l=>l.length>3);return bons.findLast(l=>new Set(l.filter(v=>v.tipo==='passo').map(dono)).size>3)||bons.at(-1)||null} // o mais recente com a equipe em ação
-const situacao=()=>{const s={};for(const a of IDS){const f=fazendo(a)[0],on=ligado(a);s[a]={on,titulo:on?(f?.titulo||(a==='gerente'?E.ciclo?.msg||'Coordenando o ciclo':'')):''}}return s};
+// Tarefa curta termina antes de a pessoa chegar à mesa: quem registrou algo no último minuto continua lá, com o aviso "acabou de registrar".
+const recente=(a)=>a==='gerente'||!vivo()?null:E.eventos.findLast(v=>v.agente===a&&v.tipo==='passo'&&Date.now()-v.t<6e4)||null;
+const situacao=()=>{const s={};for(const a of IDS){const f=fazendo(a)[0],q=recente(a),on=ligado(a)||!!q;s[a]={on,titulo:on?(f?.titulo||q?.msg||(a==='gerente'?E.ciclo?.msg||'Coordenando o ciclo':'')):''}}return s};
 function iniciar(){const l=gravacao();if(!l||!cena)return;rep={l,i:0,t:null,n:{}};cena.agentes(Object.fromEntries(IDS.map(a=>[a,{on:false,titulo:''}])),true);cena.ambiente(true,false);proximo()}
 function proximo(){if(!rep)return;const v=rep.l[rep.i];if(!v){rep.t=setTimeout(()=>{if(rep)iniciar()},9000);cena.ambiente(false,false);return pulsar()}
  if(document.hidden||calmo.matches){rep.t=setTimeout(proximo,1000);return}
@@ -234,7 +236,7 @@ function posicoes(p,W,H,v){if(Math.abs(v-vao)>6&&!sel){vao=v;$('centro').style.s
  const postos=[];for(const f of falas){const s=p[f.a].sentado&&!sel,q=s?p[f.a].mesa:p[f.a].cabeca;nos[f.a].b.classList.toggle('fala-aqui',s);let x=Math.max(8,Math.min(W-f.w-8,q[0]-f.w/2)),y=Math.max(largo()?8:64,Math.min(H-f.h-8,q[1]-(s&&!p[f.a].frente?0:f.h+(s?0:6))));for(const o of postos)if(x<o[0]+o[2]+8&&x+f.w+8>o[0]&&y<o[1]+o[3]+8&&y+f.h+8>o[1])y=Math.max(8,o[1]-f.h-10);postos.push([x,y,f.w,f.h]);f.n.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;f.n.style.visibility=''}}
 function rotulos(){if(!E)return;const s=rep?null:situacao();
  for(const a of IDS){const n=nos[a],r=rep?.n[a]?.at(-1),on=rep?!!r:s[a].on,f=fazendo(a)[0],tit=rep?r?.[1]||'':s[a].titulo;n.b.classList.toggle('on',on);
-  escreve(n.em,rep?(on?'':'no café'):!on?(f?'sem sinal':'no café'):f?`há ${dura(Date.now()-(f.iniciada||f.t))}`:'coordenando');const xt=resumoDe(a);if(xt)n.em.textContent=xt;escreve(n.i,on?tit:'');tam[a]=[n.b.offsetWidth,n.b.offsetHeight]}}
+  escreve(n.em,rep?(on?'':'no café'):!on?(f?'sem sinal':'no café'):f?`há ${dura(Date.now()-(f.iniciada||f.t))}`:recente(a)?'acabou de registrar':'coordenando');const xt=resumoDe(a);if(xt)n.em.textContent=xt;escreve(n.i,on?tit:'');tam[a]=[n.b.offsetWidth,n.b.offsetHeight]}}
 
 function pulsar(){
  const d=new Date();escreve($('hora'),d.toLocaleTimeString('pt-BR'));
