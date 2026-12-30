@@ -108,8 +108,8 @@ const COR={gerente:'#f3ead6',pesquisador:'#8fafff',tecnologia:'#45dcff',trafego:
 const ST={fila:'Na fila',fazendo:'Em execução',feito:'Concluída',bloqueado:'Bloqueada'},IDS=Object.keys(NOMES),MIN=6e4;
 // Premissas da estimativa: visitas/mês por página madura e % de visitantes que compram. Ajustar com dados reais.
 const CEN=[['Pessimista',5,.001],['Provável',40,.003],['Otimista',200,.006]],LIQ=19.9*(1-.0899)-2.49,MES=30*864e5,HORA=36e5;
-// Mesmo limite de log.js (45 min sem registro = ciclo morto). Os ciclos são de hora em hora: 75 min sem registro = dados velhos.
-const EXPIRA=45*MIN,VELHO=75*MIN;
+// Mesmo limite de log.js (45 min sem registro = ciclo morto). A equipe roda uma vez por dia, às 4h05: 26 h sem registro = dados velhos.
+const EXPIRA=45*MIN,VELHO=26*HORA;
 const $=(id)=>document.getElementById(id),brl=(v,d=2)=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const el=(tag,cls,...f)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.append(...f.filter(x=>x!=null));return n};
 const hm=(t)=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),quando=(t)=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+hm(t);
@@ -224,9 +224,9 @@ function rotulos(){if(!E)return;const s=rep?null:situacao();
 function pulsar(){
  const d=new Date();escreve($('hora'),d.toLocaleTimeString('pt-BR'));
  if(!E){if(falha){escreve($('n1'),'Sem dados');escreve($('resumo'),falha)}return}
- const v=vivo(),i=idade(),min=(65-d.getMinutes())%60||60,velho=E.eventos.length&&i>=VELHO,u=fim();
+ const v=vivo(),i=idade(),prox=new Date(d.getFullYear(),d.getMonth(),d.getDate()+(d.getHours()*60+d.getMinutes()>=245?1:0),4,5),velho=E.eventos.length&&i>=VELHO,u=fim();
  $('n1').className=v?'ao':'';escreve($('n1'),v?'Equipe trabalhando':velho?'Sem registro novo':E.ciclo?.acao==='inicio'?'Ciclo sem sinal':'Equipe no intervalo');
- escreve($('n2'),v?(E.ciclo?.acao==='inicio'?`Ciclo ${E.ciclos}, há ${dura(Date.now()-E.ciclo.t)}`:`Último registro há ${dura(i)}`):velho?`Último registro há ${dura(i)}`:`Próximo ciclo em cerca de ${min} min`);
+ escreve($('n2'),v?(E.ciclo?.acao==='inicio'?`Ciclo ${E.ciclos}, há ${dura(Date.now()-E.ciclo.t)}`:`Último registro há ${dura(i)}`):velho?`Último registro há ${dura(i)}`:`Volta às 4h05, em ${dura(prox-d)}`);
  $('dados').className='fraco'+(velho||falha?' velho':'');
  escreve($('dados'),falha?`${falha}. ${u?'Dados de '+quando(u):''}`:!u?'Sem registros':velho?`Dados de ${quando(u)}`:`Atualizado às ${hm(u)}`);
  const g=!v&&cena&&!calmo.matches&&gravacao();$('rep').hidden=!g;
